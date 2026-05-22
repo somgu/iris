@@ -2,6 +2,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, createRoute, createRouter } from "@tanstack/react-router";
 
 import { RootLayout } from "@/components/root-layout";
+import { PortfolioHeroExperimentPage } from "@/routes/portfolio-hero-experiment-page";
 import { HomePage } from "@/routes/home-page";
 import { StackPage } from "@/routes/stack-page";
 
@@ -25,7 +26,13 @@ const stackRoute = createRoute({
   component: StackPage,
 });
 
-const routeTree = rootRoute.addChildren([indexRoute, stackRoute]);
+const portfolioHeroExperimentRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/experiments/$experimentId",
+  component: PortfolioHeroExperimentPage,
+});
+
+const routeTree = rootRoute.addChildren([indexRoute, stackRoute, portfolioHeroExperimentRoute]);
 
 export const router = createRouter({
   routeTree,
