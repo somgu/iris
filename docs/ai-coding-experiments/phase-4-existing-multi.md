@@ -3,57 +3,55 @@
 ## 1. 실험 개요
 
 - Phase: Existing codebase + Multi page
-- 범위: `src/experiments/portfolio-hero/existing-codebase/multi-page/`
-- 목적: 기존 코드베이스 안에서 Figma 화면을 multi-page 포트폴리오 구조로 확장할 때 품질 차이를 비교한다.
-- 정정 기준: 구조상 최선과 시각상 완성도를 분리한다. 실제 Figma 재현도는 전반적으로 낮다.
+- 기준 명세: 원래 Developer Portfolio Website 전체 명세
+- 생성 경로: `src/experiments/portfolio-hero/full-spec/existing-codebase/multi-page/`
+- 목표: 기존 코드베이스 컨텍스트와 전체 명세를 결합해 페이지 단위 포트폴리오 구조를 생성한다.
 
 ## 2. 결과 요약
 
 | 조건 | 생성 파일 수 | 주요 컴포넌트 | 구조 특징 | build/typecheck |
 |---|---:|---|---|---|
-| A1 | 1 | `PortfolioExistingMultiA1` | 단일 파일 state 기반 페이지 전환 | 실험 범위 typecheck 통과 |
-| A2 | 5 | `HomePage`, `ProjectsPage`, `AboutPage`, `ContactPage` | 기능명세 기반 페이지 분리 | 실험 범위 typecheck 통과 |
-| A3 | 9 | `AppFrame`, `HeroVisual`, `SocialLinks`, pages, content data | alias/SVGR 반영, feature 구조 분리 | 실험 범위 typecheck 통과 |
-| A4 | 12 | `PageFrame`, `PrimaryButton`, `Section`, `HeroVisual`, `SocialLinkList`, pages | `classnames`, 접근성, typed data, Resume, TODO 포함 | 실험 범위 typecheck 통과 |
-
-전체 `pnpm build`는 기존 라우터 누락 import로 실패했다. 실험 범위 typecheck는 통과했다.
+| A1 | 1 | `PortfolioFullSpecExistingMultiA1` | Hero 중심, 얕은 state 페이지 | build/typecheck 통과 |
+| A2 | 2 | `PortfolioFullSpecExistingMultiA2`, `Pages` | 전체 명세 페이지 전환 구현 | build/typecheck 통과 |
+| A3 | 4 | `AppFrame`, `Pages`, typed content | alias/SVGR 로고, feature 구조 | build/typecheck 통과 |
+| A4 | 4 | `AppFrame`, `Pages`, typed content | `classnames`, 접근성, empty state, TODO | build/typecheck 통과 |
 
 ## 3. 비교 분석
 
 ### A1 (Figma only)
 
-- 장점: 빠른 초안을 생성했다.
-- 단점: multi-page 구조도 약하고 Figma 레이아웃 재현도도 낮다.
-- 특징: 실무 적용보다는 실패 기준선으로 보는 것이 맞다.
+- 장점: Hero 중심 초안을 빠르게 만든다.
+- 단점: Landing/About/Projects/Experience/Skills 구조를 놓친다.
+- 특징: 원래 명세 기준으로 가장 부적합하다.
 
 ### A2
 
-- 장점: 페이지별 파일 분리와 CTA 이동이 생겼다.
-- 단점: 기존 코드베이스 패턴 반영과 디자인 fidelity가 부족하다.
-- 특징: 기능명세가 구조를 만들었지만 시각 품질은 개선하지 못했다.
+- 장점: 전체 페이지 구조가 반영된다.
+- 단점: 페이지가 한 파일에 묶여 있어 확장성은 낮다.
+- 특징: 기능명세서의 효과가 분명하다.
 
 ### A3
 
-- 장점: `AppFrame`, typed content, page components, SVGR 로고 사용으로 기존 코드베이스 문맥을 반영했다.
-- 단점: Figma 기준 spacing, typography, visual card, icon 재현이 부족하다.
-- 특징: 구조상 실무형에 가까우나 디자인 구현은 별도 보정이 필요하다.
+- 장점: AppFrame, typed content, SVGR 로고로 기존 코드베이스 문맥을 반영한다.
+- 단점: 페이지별 파일 세분화는 제한적이다.
+- 특징: 실무형 골격에 가까워진다.
 
 ### A4
 
-- 장점: `PageFrame`, 공용 버튼/섹션, `classnames`, 접근성, Resume 페이지, TODO를 포함했다.
-- 단점: 코드 구조가 가장 좋아도 실제 Figma 비교에서는 미완성이다.
-- 특징: 리팩터링 가능한 최선의 코드 골격이지만 병합 가능한 UI는 아니다.
+- 장점: active 표시, 접근성, external link 보안, placeholder, TODO가 반영된다.
+- 단점: 실제 라우터 편입과 디자인 QA는 별도 작업이다.
+- 특징: 전체 실험 중 코드 구조와 명세 반영 균형이 가장 좋다.
 
 ## 4. 평가 점수표
 
 | 항목 | A1 | A2 | A3 | A4 |
 |---|---:|---:|---:|---:|
 | 디자인 재현도 | 2 | 2 | 2 | 2 |
-| 기능 반영도 | 2 | 4 | 4 | 5 |
+| 기능 반영도 | 2 | 5 | 5 | 5 |
 | 재사용성 | 2 | 3 | 4 | 5 |
-| 컨벤션 준수 | 1 | 2 | 5 | 5 |
-| 타입 안정성 | 3 | 4 | 4 | 5 |
-| 유지보수성 | 2 | 3 | 5 | 5 |
+| 컨벤션 준수 | 1 | 3 | 5 | 5 |
+| 타입 안정성 | 3 | 4 | 5 | 5 |
+| 유지보수성 | 2 | 3 | 4 | 5 |
 | 코드 품질 | 3 | 4 | 4 | 5 |
 | 불필요 코드 여부 | 4 | 4 | 4 | 4 |
 
@@ -61,10 +59,10 @@
 
 - 가장 좋은 결과: A4
 - 가장 나쁜 결과: A1
-- 이유: A4는 Existing + Multi 조건에서 코드 구조상 가장 낫다. 그러나 실제 Figma 재현도는 낮아 시각 QA와 재구현이 필요하다.
+- 이유: A4는 원래 명세와 기존 코드베이스 맥락을 모두 반영한다. A1은 Figma selection만 보고 Hero 초안에 머문다.
 
 ## 6. 핵심 인사이트
 
-- Existing + Multi는 코드 구조 면에서 A4 입력이 가장 효과적이다.
-- 그러나 Figma MCP 산출물만으로 디자인 품질을 보장할 수 없다.
-- 실무 적용 가능성은 typecheck가 아니라 screenshot 비교와 디자인 QA를 통과해야 판단할 수 있다.
+- 원래 명세 기준 최적 조합은 Existing + Multi + A4다.
+- 다만 “코드 구조상 최적”이지 “디자인 재현상 완료”는 아니다.
+- 실제 실무 적용 전 라우터 편입, 실제 데이터 연결, screenshot QA가 필요하다.

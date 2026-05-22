@@ -1,0 +1,5 @@
+const projects = [{ id: "portfolio", title: "Portfolio Website", description: "포트폴리오 사이트", techStack: ["React", "TypeScript"], demoUrl: "https://example.com", repoUrl: "https://github.com" }];
+
+export function ProjectsPage() {
+  return <section className="mx-auto min-h-[calc(100vh-64px)] max-w-[1200px] px-6 py-20"><h1 className="text-4xl font-black">Projects</h1><div className="mt-8 grid gap-6 md:grid-cols-2">{projects.map((project) => <article className="rounded-[2rem] border border-slate-200 bg-white p-6" key={project.id}><div className="h-40 rounded-2xl bg-slate-100" /><h2 className="mt-5 text-2xl font-bold">{project.title}</h2><p className="mt-3 text-slate-500">{project.description}</p><div className="mt-4 flex gap-2">{project.techStack.map((tag) => <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-bold text-violet-600" key={tag}>{tag}</span>)}</div><div className="mt-5 flex gap-3"><a href={project.demoUrl} rel="noopener noreferrer" target="_blank">라이브 데모</a><a href={project.repoUrl} rel="noopener noreferrer" target="_blank">코드 보기</a></div></article>)}</div></section>;
+}

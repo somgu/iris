@@ -3,57 +3,55 @@
 ## 1. 실험 개요
 
 - Phase: Empty codebase + Multi page
-- 범위: `src/experiments/portfolio-hero/empty-codebase/multi-page/`
-- 목적: Figma 화면을 여러 페이지 구조로 확장할 때 입력 정보 수준별 구조와 품질 차이를 비교한다.
-- 정정 기준: multi-page 구조 평가는 유지하되, 실제 Figma 레이아웃 재현도는 보수적으로 재평가한다.
+- 기준 명세: 원래 Developer Portfolio Website 전체 명세
+- 생성 경로: `src/experiments/portfolio-hero/full-spec/empty-codebase/multi-page/`
+- 목표: Landing, About, Projects, Experience, Skills를 페이지 단위로 분리했을 때 A1~A4 차이를 비교한다.
 
 ## 2. 결과 요약
 
 | 조건 | 생성 파일 수 | 주요 컴포넌트 | 구조 특징 | build/typecheck |
 |---|---:|---|---|---|
-| A1 | 1 | `PortfolioMultiPageA1` | 단일 파일 state 기반 페이지 전환 | 실험 범위 typecheck 통과 |
-| A2 | 5 | `HomePage`, `ProjectsPage`, `AboutPage`, `ContactPage` | 기능명세 기반 페이지 분리 | 실험 범위 typecheck 통과 |
-| A3 | 9 | `AppShell`, `HeroCard`, `SocialLinks`, pages | data/components/pages 분리 | 실험 범위 typecheck 통과 |
-| A4 | 12 | `PageShell`, `PrimaryButton`, `Section`, `HeroVisual`, `SocialButton`, pages | UI/data/pages/components 계층화 | 실험 범위 typecheck 통과 |
-
-전체 `pnpm build`는 기존 프로젝트 라우터의 누락 import로 실패했다. 실험 파일만 분리한 TypeScript 검사는 통과했다.
+| A1 | 1 | `PortfolioFullSpecEmptyMultiA1` | Hero 중심, state 기반 얕은 페이지 전환 | build/typecheck 통과 |
+| A2 | 6 | `LandingPage`, `AboutPage`, `ProjectsPage`, `ExperiencePage`, `SkillsPage` | 전체 명세 페이지 분리 | build/typecheck 통과 |
+| A3 | 5 | `AppShell`, `LandingPage`, `ContentPages`, typed data | feature 구조 도입 | build/typecheck 통과 |
+| A4 | 5 | `Frame`, `LandingPage`, `ContentPages`, typed data | 접근성, empty state, TODO 반영 | build/typecheck 통과 |
 
 ## 3. 비교 분석
 
 ### A1 (Figma only)
 
-- 장점: 히어로의 대략적 시각 요소를 포함했다.
-- 단점: multi-page 요구를 실제 구조가 아닌 단일 파일 state로 처리했다.
-- 특징: 디자인 재현도와 구조 모두 낮다.
+- 장점: Hero 화면 초안은 빠르게 생성된다.
+- 단점: 원래 명세의 5페이지 구조를 알 수 없어 About/Experience/Skills가 누락된다.
+- 특징: Multi page 기준으로는 실패 기준선에 가깝다.
 
 ### A2
 
-- 장점: 페이지 파일이 분리되고 CTA가 Projects로 이동한다.
-- 단점: Figma 시각 재현은 A1과 큰 차이가 없다.
-- 특징: 기능명세는 페이지 구조를 만들지만 디자인 정확도는 개선하지 못했다.
+- 장점: 원래 명세 기반 5페이지가 생성된다.
+- 단점: 페이지는 분리됐지만 공통 shell/data 구조는 약하다.
+- 특징: 기능명세서가 multi-page 품질을 결정적으로 끌어올린다.
 
 ### A3
 
-- 장점: shell, data, pages, components 분리로 확장성이 좋아졌다.
-- 단점: Figma의 우측 카드, 아이콘, footer/header 정렬 재현은 부족하다.
-- 특징: 구조 초안으로는 유용하지만 UI 구현은 재작업이 필요하다.
+- 장점: AppShell과 typed data로 구조가 정돈된다.
+- 단점: 일부 페이지를 묶은 `ContentPages`로 세분화는 제한적이다.
+- 특징: Empty codebase에서 실용적인 초기 구조다.
 
 ### A4
 
-- 장점: typed content, 공용 UI, 접근성 요소가 추가됐다.
-- 단점: 파일 구조는 좋아졌지만 실제 화면은 Figma와 차이가 크다.
-- 특징: 코드 리팩터링 기준으로는 가장 좋지만 디자인 검수 전에는 사용 불가하다.
+- 장점: active 표시, 접근성, empty state, TODO가 추가된다.
+- 단점: 디자인 fidelity는 낮고 실제 라우팅은 구현하지 않는다.
+- 특징: 명세 반영과 검증 기준의 균형이 가장 좋다.
 
 ## 4. 평가 점수표
 
 | 항목 | A1 | A2 | A3 | A4 |
 |---|---:|---:|---:|---:|
 | 디자인 재현도 | 2 | 2 | 2 | 2 |
-| 기능 반영도 | 2 | 4 | 4 | 5 |
+| 기능 반영도 | 2 | 5 | 5 | 5 |
 | 재사용성 | 2 | 3 | 4 | 5 |
-| 컨벤션 준수 | 1 | 2 | 5 | 5 |
-| 타입 안정성 | 3 | 4 | 4 | 5 |
-| 유지보수성 | 2 | 3 | 5 | 5 |
+| 컨벤션 준수 | 1 | 3 | 5 | 5 |
+| 타입 안정성 | 3 | 4 | 5 | 5 |
+| 유지보수성 | 2 | 3 | 4 | 5 |
 | 코드 품질 | 3 | 4 | 4 | 5 |
 | 불필요 코드 여부 | 4 | 4 | 4 | 4 |
 
@@ -61,10 +59,10 @@
 
 - 가장 좋은 결과: A4
 - 가장 나쁜 결과: A1
-- 이유: A4는 multi-page 코드 구조상 가장 낫다. 그러나 모든 조건에서 Figma 재현도는 낮아 별도 디자인 구현/QA가 필요하다.
+- 이유: A4는 전체 명세와 multi-page 구조를 가장 잘 반영한다. A1은 Figma Hero만 보고 전체 사이트 구조를 만들지 못한다.
 
 ## 6. 핵심 인사이트
 
-- Multi page 요구는 A2부터 구조에 반영되지만, 시각 품질은 별도 검증 없이는 개선되지 않는다.
-- A4는 구조적으로 좋은 출발점이지 완성 UI가 아니다.
-- Figma 기반 실험에는 코드 점수와 시각 점수를 분리해야 한다.
+- 원래 명세서는 multi-page 실험에서 결정적인 입력이다.
+- 기능명세가 없으면 AI는 Figma selection에 보이는 Hero만 과대표현한다.
+- Multi page는 A2 이상부터 평가할 의미가 생긴다.

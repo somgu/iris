@@ -1,8 +1,13 @@
 import { Link } from "@tanstack/react-router";
 
-import { portfolioHeroExperiments } from "@/experiments/portfolio-hero/registry";
+import { portfolioHeroExperiments, type PortfolioHeroExperiment } from "@/experiments/portfolio-hero/registry";
 
-const groups = ["Empty codebase", "Existing codebase"] as const;
+const groups = [
+  { spec: "Full spec", group: "Empty codebase" },
+  { spec: "Full spec", group: "Existing codebase" },
+  { spec: "Reduced spec", group: "Empty codebase" },
+  { spec: "Reduced spec", group: "Existing codebase" },
+] as const satisfies Array<Pick<PortfolioHeroExperiment, "spec" | "group">>;
 
 export function HomePage() {
   return (
@@ -13,28 +18,32 @@ export function HomePage() {
             Portfolio hero experiments
           </p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-normal text-slate-950 sm:text-5xl">
-            16개 포트폴리오 히어로 실험 실행 허브
+            32개 포트폴리오 히어로 실험 실행 허브
           </h1>
         </div>
         <p className="max-w-2xl text-base leading-7 text-slate-600 lg:justify-self-end">
-          각 카드에서 생성 조건별 결과물을 바로 열 수 있습니다. Multi page 실험은 컴포넌트 내부
-          내비게이션을 그대로 사용합니다.
+          Full spec 결과와 이전 reduced spec 결과를 함께 열어볼 수 있습니다. Multi page 실험은
+          컴포넌트 내부 내비게이션을 그대로 사용합니다.
         </p>
       </div>
 
       <div className="grid gap-8">
-        {groups.map((group) => (
-          <section className="space-y-4" key={group}>
+        {groups.map(({ spec, group }) => {
+          const experiments = portfolioHeroExperiments.filter(
+            (experiment) => experiment.spec === spec && experiment.group === group,
+          );
+
+          return (
+            <section className="space-y-4" key={`${spec}-${group}`}>
             <div className="flex items-center justify-between gap-4 border-b border-slate-200 pb-3">
-              <h2 className="text-xl font-semibold text-slate-950">{group}</h2>
-              <span className="text-sm text-slate-500">
-                {portfolioHeroExperiments.filter((experiment) => experiment.group === group).length} experiments
-              </span>
+              <div>
+                <p className="text-xs font-semibold tracking-[0.22em] text-slate-400 uppercase">{spec}</p>
+                <h2 className="mt-1 text-xl font-semibold text-slate-950">{group}</h2>
+              </div>
+              <span className="text-sm text-slate-500">{experiments.length} experiments</span>
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {portfolioHeroExperiments
-                .filter((experiment) => experiment.group === group)
-                .map((experiment) => (
+              {experiments.map((experiment) => (
                   <Link
                     className="group rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md"
                     key={experiment.id}
@@ -53,10 +62,11 @@ export function HomePage() {
                     <p className="mt-2 min-h-10 text-sm leading-5 text-slate-600">{experiment.prompt}</p>
                     <span className="mt-5 inline-flex text-sm font-semibold text-slate-950">Open experiment</span>
                   </Link>
-                ))}
+              ))}
             </div>
           </section>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

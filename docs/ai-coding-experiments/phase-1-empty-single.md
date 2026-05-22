@@ -3,68 +3,66 @@
 ## 1. 실험 개요
 
 - Phase: Empty codebase + Single page
-- 범위: `src/experiments/portfolio-hero/empty-codebase/single-page/`
-- 목적: Figma `Portfolio Hero & Intro Screen`을 단일 페이지로 구현할 때 입력 정보 수준별 결과를 비교한다.
-- 정정 기준: 이전 평가는 구조 품질에 치우쳤다. 실제 Figma 레이아웃 대비 시각 재현도는 낮게 재평가한다.
+- 기준 명세: 원래 Developer Portfolio Website 전체 명세
+- 생성 경로: `src/experiments/portfolio-hero/full-spec/empty-codebase/single-page/`
+- 목표: Landing, About, Projects, Experience, Skills를 단일 페이지 섹션으로 구성했을 때 A1~A4 품질 차이를 비교한다.
 
 ## 2. 결과 요약
 
 | 조건 | 생성 파일 수 | 주요 컴포넌트 | 구조 특징 | build/typecheck |
 |---|---:|---|---|---|
-| A1 | 1 | `PortfolioHeroIntroScreenA1` | 단일 파일, Figma 형태를 대략 모사 | 실험 범위 typecheck 통과 |
-| A2 | 1 | `PortfolioHeroIntroScreenA2` | CTA 스크롤과 소셜/태그 추가 | 실험 범위 typecheck 통과 |
-| A3 | 7 | `Header`, `HeroSection`, `HeroVisual`, `SkillTag`, `SocialIconLink` | data/components 분리 | 실험 범위 typecheck 통과 |
-| A4 | 9 | `Header`, `HeroSection`, `HeroArtwork`, `SkillList`, `PrimaryButton`, `IconButton`, `SectionShell` | UI primitive와 접근성 일부 반영 | 실험 범위 typecheck 통과 |
-
-전체 `pnpm build`는 기존 프로젝트 라우터의 누락 import로 실패했다. 실험 파일만 분리한 TypeScript 검사는 통과했다.
+| A1 | 1 | `PortfolioFullSpecEmptySingleA1` | Figma Hero 중심, 전체 명세 미반영 | build/typecheck 통과 |
+| A2 | 1 | `PortfolioFullSpecEmptySingleA2` | 전체 섹션을 단일 파일에 구현 | build/typecheck 통과 |
+| A3 | 4 | `Hero`, `Header`, `About`, `Projects`, `Experience`, `Skills` | data/components 분리 | build/typecheck 통과 |
+| A4 | 5 | `PortfolioSections`, `LinkButton`, `ExternalLink` | 접근성, placeholder, empty state, 외부 링크 보안 반영 | build/typecheck 통과 |
 
 ## 3. 비교 분석
 
 ### A1 (Figma only)
 
-- 장점: 큰 레이아웃 방향과 보라색 액센트는 반영했다.
-- 단점: Figma의 정확한 spacing, typography, 아이콘, 우측 비주얼 카드 비율이 맞지 않는다.
-- 특징: 시각 QA 기준으로는 낮은 충실도의 초안이다.
+- 장점: Figma Hero의 큰 인상은 빠르게 재현한다.
+- 단점: 원래 명세의 About, Projects, Experience, Skills가 빠진다.
+- 특징: 전체 포트폴리오가 아니라 Hero 초안이다.
 
 ### A2
 
-- 장점: CTA 동작과 기능명세 요소가 추가됐다.
-- 단점: 기능은 보강됐지만 Figma 재현도는 거의 개선되지 않았다.
-- 특징: 제품 동작 초안으로는 낫지만 디자인 구현으로 보기 어렵다.
+- 장점: 원래 명세의 주요 섹션과 CTA 3종, 프로젝트 카드, 타임라인, 기술 카테고리가 반영된다.
+- 단점: 단일 파일에 모든 데이터와 UI가 섞인다.
+- 특징: 기능 반영은 크게 개선되지만 유지보수성은 낮다.
 
 ### A3
 
-- 장점: 컴포넌트와 데이터를 분리해 구조는 개선됐다.
-- 단점: 구조 개선이 시각 재현 개선으로 이어지지 않았다.
-- 특징: 리팩터링 가능한 코드 골격이지만 디자인 QA가 필수다.
+- 장점: data/components 분리로 구조가 명확해진다.
+- 단점: 접근성 및 예외 처리 기준은 부분적이다.
+- 특징: 단일 페이지 구현의 실무형 골격에 가까워진다.
 
 ### A4
 
-- 장점: 타입, 접근성 label, 공용 UI, TODO가 추가됐다.
-- 단점: 실제 Figma와 비교하면 시각 완성도는 여전히 낮다.
-- 특징: 코드 구조상 가장 낫지만 병합 가능한 UI는 아니다.
+- 장점: 이미지 placeholder, empty state, 외부 링크 보안, aria label 등 검증 기준이 반영된다.
+- 단점: Figma pixel fidelity는 여전히 별도 QA가 필요하다.
+- 특징: 코드 구조와 기능명세 반영 기준으로 가장 안정적이다.
 
 ## 4. 평가 점수표
 
 | 항목 | A1 | A2 | A3 | A4 |
 |---|---:|---:|---:|---:|
 | 디자인 재현도 | 2 | 2 | 2 | 2 |
-| 기능 반영도 | 2 | 4 | 4 | 5 |
-| 재사용성 | 2 | 3 | 5 | 5 |
+| 기능 반영도 | 2 | 5 | 5 | 5 |
+| 재사용성 | 2 | 2 | 4 | 5 |
 | 컨벤션 준수 | 1 | 2 | 5 | 5 |
-| 타입 안정성 | 3 | 4 | 4 | 5 |
-| 유지보수성 | 2 | 3 | 5 | 5 |
-| 코드 품질 | 3 | 4 | 4 | 5 |
-| 불필요 코드 여부 | 4 | 4 | 4 | 4 |
+| 타입 안정성 | 3 | 4 | 5 | 5 |
+| 유지보수성 | 2 | 2 | 4 | 5 |
+| 코드 품질 | 3 | 3 | 4 | 5 |
+| 불필요 코드 여부 | 4 | 3 | 4 | 4 |
 
 ## 5. Best / Worst
 
 - 가장 좋은 결과: A4
 - 가장 나쁜 결과: A1
-- 이유: A4는 코드 구조상 가장 낫지만, 디자인 재현도는 낮다. A1은 구조와 기능 모두 약하다.
+- 이유: A4는 전체 명세와 검증 기준을 가장 많이 반영한다. A1은 Hero만 생성되어 원래 명세 기준으로 기능 반영도가 낮다.
 
 ## 6. 핵심 인사이트
 
-- Figma MCP 결과를 코드로 옮기는 것만으로는 픽셀 수준 재현이 보장되지 않는다.
-- 기능명세와 컨벤션은 코드 품질을 높이지만 디자인 fidelity를 자동으로 높이지 않는다.
-- 단일 페이지라도 Playwright screenshot, Figma screenshot 비교, spacing/typography 체크리스트가 필요하다.
+- 원래 명세서가 들어가면 A2부터 결과 범위가 완전히 달라진다.
+- Single page에서도 전체 포트폴리오 명세는 파일 분리 없이는 빠르게 비대해진다.
+- 디자인 재현도는 여전히 별도 screenshot QA 없이는 낮다.

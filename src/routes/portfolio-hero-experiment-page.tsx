@@ -22,7 +22,7 @@ export function PortfolioHeroExperimentPage() {
 
   return (
     <section className="min-h-screen bg-white">
-      <div className="fixed right-4 top-4 z-[100] flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-full border border-slate-200 bg-white/90 px-3 py-2 text-sm shadow-lg shadow-slate-900/10 backdrop-blur">
+      <div className="fixed left-1/2 -translate-x-1/2 top-4 z-[100] flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-full border border-slate-200 bg-white/90 px-3 py-2 text-sm shadow-lg shadow-slate-900/10 backdrop-blur">
         <Link className="rounded-full bg-slate-950 px-3 py-1.5 font-semibold text-white" to="/">
           Back
         </Link>
